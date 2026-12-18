@@ -44,3 +44,9 @@ Tick 0 aligns with the beginning of the clip. No time scaling, hitstop or collis
 想延长打击感，可以把 **各帧停留倍数** 填为 `1,1,1,2,1,1,1,1`。这样第 4 帧多停留一格，命中起点保持不变，结束时间变为 500 毫秒。点 **下载 CSV** 导出逐帧时间表，再用[帧灵精灵图工具](https://cn.framesprite.com/tools/sprite-sheet?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=readme_zh)拼接素材。示意动画只展示时序，实际碰撞与伤害逻辑由游戏引擎处理。
 
 点计算器下方的 **下载示例 PNG**，在[帧灵切割精灵图](https://cn.framesprite.com/tools/sprite-sheet?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=readme_slice_zh)中设置 **4 列、2 行**。从左到右、从上到下读图，第 4、5 帧带命中特效。示例图固定为默认挥砍动作，CSV 会根据时序设置变化。
+
+
+## Two hands-on sprite tests
+
+- [Eight-way mirror lab](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/mirror-lab.html) · [中文](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/mirror-lab-zh.html) · [Download the PNG and Godot exercise](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/pip-eight-way.zip). Check why an offset can fix foot placement while a lamp switches hands.
+- [Atlas edge bleed lab](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/edge-en.html) · [中文](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/edge-zh.html). Move a sample across touching tiles, a clear gutter and a repeated edge.
