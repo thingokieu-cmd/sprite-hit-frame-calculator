@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Art Scaling Lab • 16×16 to 40 vs 48 px | FrameSprite</title>
+<meta name="description" content="Try nearest-neighbor scaling on a 16×16 cat. Compare 2.5× with 3×, inspect column widths and download the original sprite or a scaled PNG.">
+<link rel="canonical" href="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/pixel-scale.html"><meta property="og:title" content="Why does 48 px look more even than 40 px?"><meta property="og:url" content="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/pixel-scale.html"><meta property="og:type" content="website"><meta property="og:description" content="Scale Miso the cat, count the pixels and save a PNG.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pixel Art Scaling Lab","description":"Choose a display width for a 16 by 16 sprite and see how nearest-neighbor sampling maps each source column to output pixels.","url":"https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/pixel-scale.html","applicationCategory":"DesignApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"inLanguage":"en","creator":{"@type":"Organization","name":"FrameSprite","url":"https://www.framesprite.com/"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f7f6ff;font:17px/1.6 system-ui,sans-serif;--mint:#7cf3ca;--muted:#b6c3df;--line:#303b55;--panel:#151f35}
+main{width:min(1030px,92vw);margin:auto;padding-bottom:55px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid var(--line)}header a,footer a{font-size:15px}header b{letter-spacing:-.03em;font-size:22px;color:var(--mint)}h1{font-size:clamp(36px,6vw,65px);line-height:1.06;letter-spacing:-.052em;margin:34px 0 16px;max-width:870px}p{color:var(--muted);max-width:72ch;margin:12px 0 22px}a{color:var(--mint);text-underline-offset:4px}h2{letter-spacing:-.03em;line-height:1.2}.lab{display:grid;grid-template-columns:1fr 1.06fr;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:28px 0 38px}.preview{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background-color:#101932;background-image:radial-gradient(#354166 1px,transparent 1px);background-size:18px 18px;padding:25px 16px;min-width:0}.tag,output{font:700 14px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.055em;color:var(--mint)}output{font-size:19px;letter-spacing:0}.window{display:grid;place-items:center;width:100%;height:322px}canvas{image-rendering:pixelated;display:block}.controls{padding:30px;min-width:0}label{font-weight:700}input{width:100%;margin:22px 0;accent-color:var(--mint);cursor:pointer}button,.dl{border-radius:10px;padding:11px 15px;background:#25334e;color:white;font:inherit;font-weight:650;font-size:15px;border:1px solid #485675;text-decoration:none;cursor:pointer}button:hover,.dl:hover{border-color:white}button[aria-pressed=true],.dl{background:var(--mint);color:#0b1020;border-color:var(--mint)}.presets{display:flex;gap:8px;flex-wrap:wrap}.bars{display:flex;gap:0;margin:22px 0 8px}.bars span{text-align:center;background:#ffba78;color:#151421;padding:11px 0;font:700 14px monospace}.bars span:nth-child(odd){background:#f68960}.even span{background:var(--mint)}.even span:nth-child(odd){background:#42c9b5}small{color:var(--muted)}.result{min-height:78px;color:#fff;font-size:18px;line-height:1.48}.note{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--line);padding:12px 0}footer{border-top:1px solid var(--line);border-bottom:0}#source{font-size:15px}@media(max-width:790px){.lab,.note{grid-template-columns:1fr}.controls{padding:20px}.window{height:220px}.preview{padding:14px}.note{gap:0}.result{min-height:0}.presets button{padding:9px 12px}header{gap:6px}header b{font-size:19px}}
+</style></head>
+<body><main><header><b>FrameSprite</b><a href="./">Hit frame calculator ↗</a></header>
+<h1>Why does 48 px look more even than 40 px?</h1>
+<p>A 16×16 sprite at 40 px has to fit 2.5 pixels into each column. On a whole-pixel grid, nearest neighbor alternates between 2 and 3. At 48 px, every column gets exactly 3.</p>
+<section class="lab" aria-label="Interactive nearest-neighbor demonstration">
+<div class="preview"><div class="tag">MISO &nbsp; / &nbsp; 16 × 16 SOURCE</div><div class="window"><canvas width="40" height="40" aria-label="Pixel art cat with a teal scarf">A small orange cat.</canvas></div><small id="zoom">Magnified preview</small></div>
+<div class="controls"><div class="row"><label for="width">Output width</label><output for="width" id="size">40 px · 2.5×</output></div>
+<input type="range" id="width" min="16" max="96" value="40" aria-describedby="explain">
+<div class="presets"><button>16</button><button>32</button><button>40</button><button>48</button><button>64</button><button>96</button></div>
+<div id="bars" class="bars" aria-hidden="true"></div><small>Output pixels for each of the 16 source columns</small>
+<p class="result" aria-live="polite" id="explain"></p>
+<div class="row"><a class="dl" id="save" download>Save PNG</a><a id="source" download="miso-16.png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA70lEQVR4nGNgoBZQkzX7D8KkqmNClryYJQRWgE8zSA0yYEHmMDOYMlzJYmDQmcaA1ZArWe5Q1k7sBoDAX4bTYJdw2MoyIIMfhx+D5UCWIAMmZKeBFKBrRAYgOZgFMK8yoStApomRY0JXoB55EYzRAbI4siFM2Jx68+o8BmLFmZADiUEvH6FIL5/h92EJMEYXB6tFB2qyZv//f7ry/1d7LRiD2LBEg00cpo8R3RBczoeHhXYSw63HpxixGsAAc8nqMqyaGUO7UDSjhAFMMyiOb/3ZCcFaGmAMAzeX6+NN6vBwQPcnLnEMLyBLojsVlxwAftaYPuWt0vUAAAAASUVORK5CYII=">Original 16×16 PNG</a></div>
+</div></section>
+<noscript>Enable JavaScript to change the width or use the original PNG link above.</noscript>
+<section class="note"><div><h2>What if I only have 40 px?</h2><p>Draw at 32 px and leave 4 px of space on each side, or design a 20 px source for a clean 2× fit. If you need the full 40 px, inspect one-pixel outlines at the actual game size.</p><a href="https://www.framesprite.com/guides/sprite-animation-resolution-768p-1080p-2k-4k?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pixel_scale_lab">Choose a working sprite resolution ↗</a></div>
+<div><h2>What if it still looks blurry?</h2><p>Check the texture filter, viewport scaling and camera position separately. An extra fractional resize after rendering can undo a clean integer scale. The colored strip shows the exact exported pixel counts, independent of browser zoom.</p><a href="https://www.framesprite.com/guides/godot-sprite-sheet-blurry-fix?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pixel_scale_lab">Check Godot sprite settings ↗</a></div></section>
+<footer><small>Original demo sprite by FrameSprite · Runs locally in your browser</small><a href="https://www.framesprite.com/tools/sprite-sheet?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pixel_scale_lab">Build a sprite sheet ↗</a></footer>
+</main><script>
+'use strict';
+const sourceRows=["................", "..##........##..", "..#o#......#o#..", "..#pp######pp#..", "..#pooyyyyoop#..", ".#ooyoyyyyoyoo#.", ".#oyyyyyyyyyyo#.", ".#yy##yyyy##yy#.", ".#yy#wyyyy#wyy#.", ".#owwwwppwwwwo#.", "..#wppw##wppw#..", "...#wwwwwwww#...", "....#tttttt#....", "...#oyywwtty#...", "...#ww#..#ww#...", "...###....###..."], palette={"#": "#261d36", "o": "#f78748", "y": "#ffc465", "p": "#fa877d", "w": "#fff2d4", "t": "#25c8ac"};
+const el=id=>document.getElementById(id),c=document.querySelector('canvas'),widthInput=el('width'),buttons=[...document.querySelectorAll('button')];
+function paint(){
+ const n=Number(widthInput.value),idx=Array.from({length:n},(_,x)=>Math.floor((x+.5)*16/n)),counts=Array(16).fill(0);
+ c.width=c.height=n;const ctx=c.getContext('2d');
+ idx.forEach((u,x)=>{counts[u]++;idx.forEach((v,y)=>{let color=palette[sourceRows[v][u]];if(color){ctx.fillStyle=color;ctx.fillRect(x,y,1,1)}})});
+ const box=c.parentElement,zoom=Math.max(1,Math.floor(Math.min(box.clientHeight,box.clientWidth)/n));
+ c.style.width=c.style.height=n*zoom+'px';el('zoom').textContent=zoom+'× preview  ·  nearest neighbor';
+ el('size').textContent=n+' px · '+n/16+'×';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===n?'true':'false'));
+ const bars=el('bars');bars.replaceChildren();bars.classList.toggle('even',n%16===0);
+ counts.forEach(k=>{let cell=document.createElement('span');cell.textContent=k;cell.style.flex=k+' 0 0';bars.append(cell)});
+ const a=Math.floor(n/16),r=n%16;
+ el('explain').textContent=r?((16-r)+(r===15?' column gets ':' columns get ')+a+' px. The other '+r+(r===1?' gets ':' get ')+(a+1)+' px. Try '+16*(a+1)+' px for equal widths.'):'Every column and row gets '+a+' px. A 1×1 source pixel becomes a '+a+'×'+a+' square.';
+ const save=el('save');save.download='miso-'+n+'.png';save.textContent='Save '+n+'×'+n+' PNG';save.href=c.toDataURL('image/png');
+}
+buttons.forEach(b=>b.onclick=()=>{widthInput.value=b.textContent;paint()});widthInput.oninput=paint;window.addEventListener('resize',paint);paint();
+</script></body></html>
