@@ -34,11 +34,12 @@ input{display:block;width:100%;background:#101620;color:white;padding:10px;margi
 #summary{display:none}input::placeholder{color:#9daac2}#scene{overflow:visible}
 @media(max-width:790px){#summary:not(:empty){display:block;margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--lime);background:#202a35;color:var(--lime);font-size:14px}header p:last-child{font-size:15px}header{padding:16px 0 8px}input{padding:7px 10px}}
 @media(max-width:400px){.brand{font-size:15px}nav{font-size:11px}.mark{margin-right:4px}#track button{min-width:28px}}
+@media(max-width:440px){nav{gap:7px;font-size:12px}.brand{font-size:15px}}@media(max-width:360px){nav{flex-wrap:wrap}nav a:not(.brand):not(#language){display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sprite Hit Frame Calculator","url":"https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"FrameSprite","url":"https://www.framesprite.com/"},"featureList":["Startup, active and recovery timing","Custom frame holds","Simulation tick sampling","CSV export"]}</script>
-</head>
+<link rel="alternate" hreflang="en" href="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/"><link rel="alternate" hreflang="zh-Hans" href="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/zh.html"><link rel="alternate" hreflang="x-default" href="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/"></head>
 <body>
-<nav><a class="brand" href="https://www.framesprite.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo"><span class="mark" aria-hidden="true">◩</span>FrameSprite</a><a class="wide" href="https://www.framesprite.com/guides?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Guides</a><a href="https://www.framesprite.com/character?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Animate a character ↗</a></nav>
+<nav><a class="brand" href="https://www.framesprite.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo"><span class="mark" aria-hidden="true">◩</span>FrameSprite</a><a class="wide" href="https://www.framesprite.com/guides?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Guides</a><a href="https://www.framesprite.com/character?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Animate a character ↗</a><a id="language" href="zh.html">简体中文</a></nav>
 <main>
 <header><p class="eyebrow">GAMEPLAY TIMING &nbsp; / &nbsp; 2D ANIMATION</p>
 <h1>Sprite hit frame calculator</h1>
@@ -151,6 +152,8 @@ if(typeof document!=='undefined'){
    $('track').children[i-1].setAttribute('aria-current','true');
  }
  function update(){
+   $('language').hash='';
+
    stop();set('notice','');set('error','');
    const values=fields.slice(0,5).map(f=>f.valueAsNumber);
    document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -159,6 +162,7 @@ if(typeof document!=='undefined'){
    document.querySelector('.output').hidden=false;
    token=values.concat(fields[5].value.trim()?r.rows.map(x=>x.hold).join(','):'').join('/');
    document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(token===presets[b.dataset.p])));
+   $('language').hash=token;
    $('holds').placeholder=r.count<=10?Array(r.count).fill(1).join(','):'Equal holds';
    $('seek').max=r.count;
    set('start',fmt(r.start));set('active',fmt(r.end-r.start));set('end',fmt(r.total-r.end));

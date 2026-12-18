@@ -1,6 +1,6 @@
 # Sprite Hit Frame Calculator
 
-[Open the calculator](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/) · [Try a missed hit](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/#3/120/2/2/60/) · [Try a longer impact](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/#8/12/4/5/60/1,1,1,2,1,1,1,1)
+[Open the calculator](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/) · [简体中文](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/zh.html) · [Try a missed hit](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/#3/120/2/2/60/) · [Try a longer impact](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/#8/12/4/5/60/1,1,1,2,1,1,1,1)
 
 ![Eight animation frames at 12 FPS. Frames 4 and 5 are active from 250 to 416.67 milliseconds.](preview.png)
 
@@ -35,6 +35,6 @@ Tick 0 aligns with the beginning of the clip. No time scaling, hitstop or collis
 
 ## 中文使用说明
 
-[打开打击帧计算器](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/) 后选 **Slash**。8 帧动作按每秒 12 帧播放，第 4、5 帧有攻击判定。前 3 帧占 250 毫秒，命中窗口持续约 166.67 毫秒。若游戏每秒更新 60 次，从第 0 次开始计数，第 15 至 24 次更新可以采到这段判定。
+[打开打击帧计算器](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/zh.html) 后选 **挥砍**。8 帧动作按每秒 12 帧播放，第 4、5 帧有攻击判定。前 3 帧占 250 毫秒，命中窗口持续约 166.67 毫秒。若游戏每秒更新 60 次，从第 0 次开始计数，第 15 至 24 次更新可以采到这段判定。
 
-想延长打击感，可以把 **Frame holds** 填为 `1,1,1,2,1,1,1,1`。这样第 4 帧多停留一格，命中起点保持不变，结束时间变为 500 毫秒。点 **Download CSV** 导出逐帧时间表，再用[帧灵精灵图工具](https://cn.framesprite.com/tools/sprite-sheet?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=readme_zh)拼接素材。示意动画只展示时序，实际碰撞与伤害逻辑由游戏引擎处理。
+想延长打击感，可以把 **各帧停留倍数** 填为 `1,1,1,2,1,1,1,1`。这样第 4 帧多停留一格，命中起点保持不变，结束时间变为 500 毫秒。点 **下载 CSV** 导出逐帧时间表，再用[帧灵精灵图工具](https://cn.framesprite.com/tools/sprite-sheet?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=readme_zh)拼接素材。示意动画只展示时序，实际碰撞与伤害逻辑由游戏引擎处理。
