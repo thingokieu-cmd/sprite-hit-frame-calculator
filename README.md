@@ -1,0 +1,40 @@
+# Sprite Hit Frame Calculator
+
+[Open the calculator](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/) · [Try a missed hit](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/#3/120/2/2/60/) · [Try a longer impact](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/#8/12/4/5/60/1,1,1,2,1,1,1,1)
+
+![Eight animation frames at 12 FPS. Frames 4 and 5 are active from 250 to 416.67 milliseconds.](preview.png)
+
+A free, offline-capable timing tool by [FrameSprite](https://www.framesprite.com/?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=readme). Preview startup, active and recovery poses, check a hit window against a fixed simulation rate and export the per-frame schedule as a CSV. No account, file upload, package install or build step.
+
+## Try it in 30 seconds
+
+1. Select **Slash**. With 8 displayed frames at 12 FPS, set frames 4 through 5 as active.
+2. At 60 Hz, tick 15 first sees the hit. Tick 25 sees the start of recovery. That gives **10 active samples**.
+3. Set frame holds to `1,1,1,2,1,1,1,1`. Contact still starts at 250 ms. The window now closes at 500 ms.
+4. Scrub through the poses, copy the timing link or download the CSV. For offline use, download `index.html` and open it locally. The share button creates a link to the online version.
+
+## Why a one-frame hit can miss
+
+With a 120 FPS clip sampled at 60 Hz, frame 2 starts after the first tick and ends exactly when the second tick begins. A system that only checks the current pose at each tick misses that window. The calculator flags this case. Your engine may instead process events crossed between samples.
+
+| Quantity | Convention |
+| --- | --- |
+| Frames | 1-based, inclusive first and last active poses |
+| Holds | Whole playback slots, 1–60 per pose. Blank means 1 each. |
+| Frame duration | 1,000 × hold / animation FPS, in milliseconds |
+| Tick range | Zero-based. Round both time boundaries up to the next tick index, including an exact match. The end index is excluded. |
+| CSV | One row per frame with phase, hold, start, exclusive end, tick range, FPS and Hz |
+
+Tick 0 aligns with the beginning of the clip. No time scaling, hitstop or collision detection is simulated. Timing data stays in the browser. Shared URLs contain only numbers and separators after the hash.
+
+## Continue with your own art
+
+- [Animate a character image](https://www.framesprite.com/character?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=character)
+- [Calculate atlas dimensions and memory](https://www.framesprite.com/tools/sprite-sheet-size-calculator?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=atlas)
+- [Pack your PNG frames into a sprite sheet](https://www.framesprite.com/tools/sprite-sheet?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=packer)
+
+## 中文使用说明
+
+[打开打击帧计算器](https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/) 后选 **Slash**。8 帧动作按每秒 12 帧播放，第 4、5 帧有攻击判定。前 3 帧占 250 毫秒，命中窗口持续约 166.67 毫秒。若游戏每秒更新 60 次，从第 0 次开始计数，第 15 至 24 次更新可以采到这段判定。
+
+想延长打击感，可以把 **Frame holds** 填为 `1,1,1,2,1,1,1,1`。这样第 4 帧多停留一格，命中起点保持不变，结束时间变为 500 毫秒。点 **Download CSV** 导出逐帧时间表，再用[帧灵精灵图工具](https://cn.framesprite.com/tools/sprite-sheet?utm_source=github&utm_medium=referral&utm_campaign=hit_frame_calculator&utm_content=readme_zh)拼接素材。示意动画只展示时序，实际碰撞与伤害逻辑由游戏引擎处理。

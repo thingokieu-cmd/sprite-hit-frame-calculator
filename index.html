@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprite Hit Frame Calculator • Startup, Active & Recovery | FrameSprite</title>
+<meta name="description" content="Find when an attack hits in milliseconds and game ticks. Adjust FPS, frame holds and active frames, preview the swing and export a CSV. Free, no sign-in.">
+<link rel="canonical" href="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/">
+<meta property="og:title" content="When does the hit land? • Sprite Hit Frame Calculator">
+<meta property="og:description" content="Move the impact, hold a pose, and see the exact timing in milliseconds and game ticks.">
+<meta property="og:url" content="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/">
+<meta property="og:type" content="website"><meta property="og:image" content="https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/preview.png">
+<meta name="theme-color" content="#121823"><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f7f8fc;--dim:#b7c1d3;--line:#323d52;--lime:#cefa84;--violet:#c1b6fe;--aqua:#81def9}
+body{margin:0;background:#0d121b;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+nav,main{width:min(1060px,92%);margin:auto}nav{display:flex;align-items:center;gap:28px;font-size:14px;padding:19px 0;border-bottom:1px solid var(--line)}
+a{color:var(--lime);text-underline-offset:4px}nav a,.links a{text-decoration:none}a:hover{text-decoration:underline}.brand{margin-right:auto;color:white;font-size:21px;font-weight:800;letter-spacing:-.8px}.mark{color:var(--lime);margin-right:9px}
+header{padding:32px 0 26px}p{color:var(--dim);margin:.6em 0}.eyebrow,#phase,#pose{font:700 12px monospace;color:var(--lime);letter-spacing:1.5px}h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.03em}h1{font-size:clamp(32px,4.7vw,54px)}h2{font-size:24px}h3{margin:26px 0 10px;font-size:19px}
+.desk{display:grid;grid-template-columns:32% 1fr;gap:18px}.desk section,.links a{min-width:0;border:1px solid var(--line);border-radius:18px;padding:24px;background:#171e2b}
+.presets,.actions,.controls,.screenHead{display:flex;align-items:center;gap:8px}.presets{margin-top:18px}
+button,input{font:inherit;color:inherit;border:1px solid #414d65;border-radius:9px;background:#252e40;padding:10px 14px;min-width:0}
+button{cursor:pointer;font-size:14px;font-weight:650}button:hover{border-color:var(--lime)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}button[aria-pressed=true]{background:#333e2a;color:var(--lime);border-color:#91b05d}
+.presets button{flex:1;padding:9px 4px}label,small{display:block;color:var(--dim);font-size:14px}label{margin-top:15px;min-width:0}label span,small{font-size:13px;color:#a3b0cb}small{margin-top:7px}
+.inputs,.numbers,.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+input{display:block;width:100%;background:#101620;color:white;padding:10px;margin-top:5px;font:16px/1.4 monospace;accent-color:var(--lime)}
+#screen{background:radial-gradient(ellipse at 55% 48%,#38415d66,transparent 68%),radial-gradient(#313950 .9px,transparent 1px) 0 0/16px 16px,#0d131f;border:1px solid var(--line);border-radius:12px;padding:14px}
+.screenHead{justify-content:space-between}#pose{color:#c0c9dc}#scene{display:block;width:100%;height:clamp(130px,17vw,200px);color:var(--lime)}.controls{gap:14px}#play{min-width:90px}#clock{font:13px monospace;white-space:nowrap;text-align:right;min-width:76px}#seek{margin:0;padding:0;cursor:pointer}
+.numbers,.links{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}.numbers{font-size:14px;color:var(--dim)}strong{display:block;font-size:clamp(18px,2.2vw,27px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--violet);overflow-wrap:anywhere}.numbers div:nth-child(2) strong{color:var(--lime)}.numbers div:last-child strong{color:var(--aqua)}
+#track{display:flex;gap:3px;margin:10px 0 16px;overflow-x:auto;padding:4px 3px}#track button{font:700 13px monospace;min-width:28px;padding:9px 0;border:0;background:var(--violet);color:#121622;border-radius:5px}#track [data-phase=Active]{background:var(--lime)}#track [data-phase=Recovery]{background:var(--aqua)}#track [aria-current=true]{outline:2px solid white;outline-offset:2px}
+#answer,#ticks{font-size:15px;margin:4px 0}#answer{color:white}.actions{margin-top:18px;flex-wrap:wrap}#share{background:var(--lime);color:#192216}#notice,#error{overflow-wrap:anywhere;font-size:14px;margin-top:7px;color:var(--lime)}#error,#ticks.miss{color:#ffb093}
+.guide,.next,footer{padding:32px 0;margin-top:16px;border-top:1px solid var(--line)}.guide p{max-width:80ch;line-height:1.75}code{color:var(--aqua)}.links{gap:12px;margin-bottom:24px}.links a{padding:18px;font-weight:700}.links small{font-weight:400}footer{font-size:13px;color:var(--dim)}
+@media(max-width:790px){.desk,.links{grid-template-columns:1fr}.settings{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 12px}.settings>*{grid-column:1/-1}.settings h2{display:none}.presets{margin:0}.desk section{padding:16px}header{padding:20px 0 12px}.wide{display:none}nav{gap:10px;font-size:12px}.brand{font-size:17px}.numbers{font-size:12px;gap:6px}.actions button{padding:10px;font-size:13px}.controls{gap:8px}#play{min-width:72px;padding:8px}#clock{min-width:54px}#screen{padding:10px}.inputs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.inputs{grid-template-columns:1fr 1fr}label{margin-top:9px}#track{gap:2px}#track button{min-width:25px}.actions button{flex:1}.actions{align-items:stretch}.desk{gap:12px}strong{font-size:17px}.numbers div{line-height:1.35}}
+
+#summary{display:none}input::placeholder{color:#9daac2}#scene{overflow:visible}
+@media(max-width:790px){#summary:not(:empty){display:block;margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--lime);background:#202a35;color:var(--lime);font-size:14px}header p:last-child{font-size:15px}header{padding:16px 0 8px}input{padding:7px 10px}}
+@media(max-width:400px){.brand{font-size:15px}nav{font-size:11px}.mark{margin-right:4px}#track button{min-width:28px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sprite Hit Frame Calculator","url":"https://thingokieu-cmd.github.io/sprite-hit-frame-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"FrameSprite","url":"https://www.framesprite.com/"},"featureList":["Startup, active and recovery timing","Custom frame holds","Simulation tick sampling","CSV export"]}</script>
+</head>
+<body>
+<nav><a class="brand" href="https://www.framesprite.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo"><span class="mark" aria-hidden="true">◩</span>FrameSprite</a><a class="wide" href="https://www.framesprite.com/guides?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Guides</a><a href="https://www.framesprite.com/character?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Animate a character ↗</a></nav>
+<main>
+<header><p class="eyebrow">GAMEPLAY TIMING &nbsp; / &nbsp; 2D ANIMATION</p>
+<h1>Sprite hit frame calculator</h1>
+<p>When does the hit land? Set your attack’s active frames to see the contact window in milliseconds and game ticks.</p></header>
+<div id="summary" role="status"></div>
+<div class="desk">
+<section class="settings" aria-label="Timing settings">
+<h2>Attack timing</h2>
+<div class="presets" id="presets"><button data-p="0">Slash</button><button data-p="1">Quick</button><button data-p="2">Heavy</button></div>
+<div class="inputs">
+<label>Total frames<input id="count" min="1" max="64" type="number" value="8" required></label>
+<label>Animation FPS<input id="fps" min="0.1" max="240" step="any" type="number" value="12" required></label>
+<label>First active<input id="first" type="number" min="1" max="64" value="4" required></label>
+<label>Last active<input id="last" type="number" min="1" max="64" value="5" required></label>
+</div>
+<label>Simulation rate (Hz)<input id="hz" type="number" min="1" max="1000" value="60" required></label>
+<label>Frame holds <span>· optional</span><input id="holds" type="text" maxlength="210" placeholder="1,1,1,1,1,1,1,1" autocomplete="off" aria-describedby="tip"></label>
+<small id="tip">One multiplier per frame, from 1 to 60. Enter 2 to hold a pose twice as long. Leave blank for equal holds.</small>
+<div role="alert" id="error"></div>
+</section>
+<section class="output" aria-label="Preview and results">
+<div id="screen">
+<div class="screenHead"><span id="pose">FRAME 04 / 08</span><span id="phase">ACTIVE</span></div>
+<svg viewBox="0 0 480 180" role="img" aria-label="Illustrative sword swing at the selected frame" id="scene">
+<defs>
+<linearGradient id="glint"><stop stop-color="#80fce0"/><stop offset="1" stop-color="#e4ff9c"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fbffff"/><stop offset=".5" stop-color="#b8c3ff"/><stop offset=".51" stop-color="#898bef"/><stop offset="1" stop-color="#5554aa"/></linearGradient>
+</defs>
+<ellipse cx="233" cy="155" rx="141" ry="7" fill="#030810" opacity=".55"/>
+<g stroke="#53617a" stroke-width="1"><path d="M20 150H460 M306 24V157" stroke-dasharray="3 7"/><path d="M65 142v16m-8-8h16m347-8v16m-8-8h16"/></g>
+<g id="target" transform="translate(317 90)" fill="none" stroke="#a1adc9"><path d="M-27 0 0-34 27 0 0 34Z" stroke-width="2"/><path d="M-15 0 0-18 15 0 0 18Z" fill="currentColor" stroke="none"/></g>
+<g id="swing" transform="translate(171 90)">
+<g id="arc" fill="url(#glint)"><path d="M-40-76Q145-126 168 3L154 7Q124-116-40-76" opacity=".55"/><path d="M40-87Q158-86 175 0L155 6Q151-69 40-87"/><path d="M33-73Q125-68 137-9L115-21Q100-62 33-73" opacity=".3"/></g>
+<path d="M-54-5H16V5H-54Z" fill="#8774cf"/><path d="M-65 0-53-12-42 0-53 12Z" fill="#ddbeff"/>
+<path d="M10-13H110L155 0 110 13H10L-1 0Z" fill="url(#metal)" stroke="#ecf2ff" stroke-width="2"/>
+<path d="M24-1H119L99 3H24Z" fill="#53568f"/><path d="M-4-28 9-34 5-13 16 0 5 13 9 34-4 28-12 0Z" fill="#ffd98c"/>
+<path d="M-13 0 0-13 13 0 0 13Z" fill="#7ef5d4" stroke="#253258" stroke-width="4"/>
+</g>
+<g id="flash" transform="translate(317 90)" fill="#efffb8"><path d="M0-55 6-9 39-25 12 0 57 9 8 8 22 38 0 15-10 47-9 7-49 16-16-1-39-24-6-11Z"/><path d="M48-34h6v6h-6zm-75-15h5v5h-5zm68 77h7v7h-7z"/></g>
+</svg>
+<div class="controls"><button id="play" aria-label="Play timing preview">▶ Play</button><input type="range" id="seek" min="1" value="4" max="8" aria-label="Preview frame"><span id="clock">250 ms</span></div>
+</div>
+<div class="numbers" aria-live="polite">
+<div>Startup<strong id="start">250 ms</strong></div><div>Active<strong id="active">166.67 ms</strong></div><div>Recovery<strong id="end">250 ms</strong></div>
+</div>
+<div id="track" aria-label="Frame timeline"></div>
+<p id="answer">Frames 4–5 are active from 250 ms until 416.67 ms. Total duration is 666.67 ms.</p>
+<p id="ticks">At 60 Hz, ticks 15–24 sample the hit.</p>
+<div class="actions"><button id="share">Copy timing link</button><button id="csv">Download CSV ↓</button></div><div role="status" id="notice"></div>
+</section></div>
+<section class="guide">
+<h2>When does frame 4 start at 12 FPS?</h2>
+<p>Frame 4 starts at <b>250 ms</b>. Count the three frames that have already played. With equal holds, the first active frame starts at <code>(first − 1) × 1000 / FPS</code> ms. The window closes at <code>last × 1000 / FPS</code> ms. Count from frame 1 and include both selected poses. For uneven holds, add the multipliers of the frames before contact and multiply by 1000 / FPS.</p>
+<h3>Why can a hit disappear between game ticks?</h3>
+<p>A game that checks the hitbox only at tick boundaries can miss a short window. At 120 FPS, frame 2 spans [8.33, 16.67) ms. At 60 Hz, tick 0 is too early and tick 1 falls exactly on the excluded end. <a href="#3/120/2/2/60/">Try the missed hit</a>. Check for events crossed between updates in your own engine.</p>
+<h3>What changes if I hold the impact pose?</h3>
+<p>Double the hold on frame 4 of the eight-frame slash. Contact still begins at 250 ms, but the active window now lasts 250 ms and the clip ends at 750 ms. <a href="#8/12/4/5/60/1,1,1,2,1,1,1,1">Try a longer impact</a>. A hold extends animation time here. A game that freezes its simulation during hitstop needs a separate clock.</p>
+<p>Each tick is sampled at its start, with tick 0 aligned to the beginning of the clip. The sword illustrates timing only. Your collision shapes, damage events, playback speed and animation transitions stay in your engine. Displayed values are rounded after calculation.</p>
+</section>
+<section class="next"><h2>From timing to a sprite sheet</h2>
+<div class="links">
+<a id="loop" href="https://www.framesprite.com/tools/sprite-animation-timing-calculator?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Check loop speed ↗<small>Compare FPS and target duration</small></a>
+<a href="https://www.framesprite.com/tools/sprite-sheet-size-calculator?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Plan atlas size ↗<small>Estimate dimensions and memory</small></a>
+<a href="https://www.framesprite.com/tools/sprite-sheet?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">Pack PNG frames ↗<small>Build the sheet in your browser</small></a>
+</div>
+<p>Use <a href="https://www.framesprite.com/tools/sprite-animation-timing-calculator?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hit_frame_calculator&amp;utm_content=demo">the animation FPS calculator</a> to compare loop lengths. For uneven holds, use the total number of playback slots. An eight-frame slash with one extra hold uses nine slots.</p></section>
+<footer>FrameSprite &nbsp; / &nbsp; Free browser tool &nbsp; · &nbsp; No image upload or login. Shared links contain timing values only.</footer>
+</main><script>'use strict';
+function compute(count,fps,first,last,hz,raw=''){
+  if(!Number.isInteger(count)||count<1||count>64)throw Error('Choose 1 to 64 whole frames.');
+  if(!Number.isFinite(fps)||fps<0.1||fps>240||Math.abs(fps*1000-Math.round(fps*1000))>1e-8)throw Error('Enter 0.1 to 240 FPS, up to three decimals.');
+  if(!Number.isInteger(first)||!Number.isInteger(last)||first<1||first>last||last>count)throw Error('Select an ordered active range inside the clip, starting at 1.');
+  if(!Number.isInteger(hz)||hz<1||hz>1000)throw Error('Use a whole simulation rate from 1 to 1000 Hz.');
+  const holds=raw.trim()?raw.split(',').map(s=>/^\s*\d+\s*$/.test(s)?Number(s):0):Array(count).fill(1);
+  if(holds.length!==count||holds.some(x=>x<1||x>60))throw Error('Enter '+count+' whole holds (1–60) separated by commas, or clear the field.');
+  const rate=Math.round(fps*1000),ms=u=>u*1000000/rate,tick=u=>Math.ceil(u*hz*1000/rate);
+  let n=0;
+  const rows=holds.map((hold,i)=>{
+    const frame=i+1, start=n;
+    n+=hold;
+    return {frame,hold,phase:frame<first?'Startup':frame<=last?'Active':'Recovery',from:ms(start),to:ms(n),tick:tick(start),until:tick(n)};
+  });
+  return {rows,count,first,last,hz,fps,units:n,start:rows[first-1].from,end:rows[last-1].to,total:ms(n),a:rows[first-1].tick,b:rows[last-1].until};
+}
+function table(r){
+  return ['frame,phase,hold,start_ms,end_exclusive_ms,first_tick,end_exclusive_tick,fps,hz',...r.rows.map(v=>[v.frame,v.phase,v.hold,v.from.toFixed(6),v.to.toFixed(6),v.tick,v.until,r.fps,r.hz].join(','))].join('\r\n');
+}
+if(typeof module!=='undefined')module.exports={compute,table};
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id),set=(id,t)=>$(id).textContent=t;
+ const presets=['8/12/4/5/60/','6/24/2/2/60/','10/12/6/7/60/1,1,2,1,1,3,1,1,1,2'];
+ const fields=['count','fps','first','last','hz','holds'].map($);
+ const fmt=x=>Number(x.toFixed(2))+' ms';
+ let r,token,raf=0;
+ function stop(){
+   cancelAnimationFrame(raf);raf=0;set('play','▶ Play');$('play').setAttribute('aria-label','Play timing preview');
+ }
+ function draw(i){
+   const v=r.rows[i-1], hit=v.phase==='Active';
+   $('seek').value=i;
+   set('pose','FRAME '+String(i).padStart(2,'0')+' / '+String(r.count).padStart(2,'0'));
+   set('phase',v.phase.toUpperCase());set('clock',fmt(v.from));
+   const angle=hit?(i-r.first)*8/Math.max(1,r.last-r.first):i<r.first?-32-25*(i-1)/Math.max(1,r.first-2):32-18*(i-r.last-1)/Math.max(1,r.count-r.last-1);
+   $('swing').setAttribute('transform','translate('+(hit?171:155)+' 90) rotate('+angle+') scale('+(hit?1:0.63)+')');
+   for(const id of ['flash','arc'])$(id).style.display=hit?'':'none';
+   $('target').style.color=hit?'#cefa84':'#556183';
+   $('phase').style.color=hit?'var(--lime)':i<r.first?'var(--violet)':'var(--aqua)';
+   const prev=$('track').querySelector('[aria-current]');
+   if(prev)prev.removeAttribute('aria-current');
+   $('track').children[i-1].setAttribute('aria-current','true');
+ }
+ function update(){
+   stop();set('notice','');set('error','');
+   const values=fields.slice(0,5).map(f=>f.valueAsNumber);
+   document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed','false'));
+   try{r=compute(...values,fields[5].value)}
+   catch(e){r=null;set('summary','');set('error',e.message);document.querySelector('.output').hidden=true;$('loop').hash='';return}
+   document.querySelector('.output').hidden=false;
+   token=values.concat(fields[5].value.trim()?r.rows.map(x=>x.hold).join(','):'').join('/');
+   document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(token===presets[b.dataset.p])));
+   $('holds').placeholder=r.count<=10?Array(r.count).fill(1).join(','):'Equal holds';
+   $('seek').max=r.count;
+   set('start',fmt(r.start));set('active',fmt(r.end-r.start));set('end',fmt(r.total-r.end));
+   const term=r.first===r.last?'Frame '+r.first+' is':'Frames '+r.first+'–'+r.last+' are';
+   set('summary','Contact '+fmt(r.start)+' – '+fmt(r.end)+' · '+(r.a===r.b?'No tick samples the hit':(r.b-r.a)+' tick'+(r.b-r.a===1?'':'s')));
+   set('answer',term+' active from '+fmt(r.start)+' until '+fmt(r.end)+'. Total duration is '+fmt(r.total)+'.');
+   set('ticks','At '+r.hz+' Hz, '+(r.b===r.a?'no tick samples the hit.':r.b===r.a+1?'only tick '+r.a+' samples the hit.':'ticks '+r.a+'–'+(r.b-1)+' sample the hit.'));
+   $('ticks').classList.toggle('miss',r.a===r.b);
+   $('loop').hash=r.units<=1000&&r.total<=600000?'frames='+r.units+'&fps='+r.fps+'&targetMs='+Number(r.total.toFixed(4)):'';
+   $('track').replaceChildren(...r.rows.map(v=>{
+     const b=document.createElement('button');b.style.flex=v.hold+' 0 0';b.textContent=v.frame;b.dataset.phase=v.phase;
+     b.title='Frame '+v.frame+' · '+v.phase+' · '+fmt(v.to-v.from);b.setAttribute('aria-label',b.title);
+     b.onclick=()=>{stop();draw(v.frame)};return b;
+   }));
+   draw(r.first);
+ }
+ function load(hash){
+   const parts=hash.split('/');
+   if(parts.length!==6||hash.length>260||!/^[0-9.,/]+$/.test(hash))return load(presets[0]);
+   fields.forEach((input,i)=>input.value=parts[i]);update();
+ }
+ fields.forEach(f=>f.oninput=update);
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>load(presets[b.dataset.p]));
+ $('seek').oninput=()=>{stop();draw(+$('seek').value)};
+ $('play').onclick=()=>{
+   if(raf)return stop();
+   const t=performance.now();set('play','Ⅱ Stop');$('play').setAttribute('aria-label','Stop timing preview');
+   function step(now){
+     const time=Math.max(0,now-t);
+     if(time>=r.total){draw(r.count);stop();return}
+     draw(r.rows.find(x=>time<x.to).frame);raf=requestAnimationFrame(step);
+   }
+   step(t);
+ };
+ $('share').onclick=async()=>{
+   const link=document.querySelector('link[rel=canonical]').href+'#'+token;
+   try{await navigator.clipboard.writeText(link);set('notice','Timing link copied.')}
+   catch{set('notice',link)}
+ };
+ $('csv').onclick=()=>{
+   const a=document.createElement('a');a.download='framesprite-hit-timing.csv';
+   a.href=URL.createObjectURL(new Blob([table(r)],{type:'text/csv;charset=utf-8'}));a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ };
+ function restore(){load(location.hash.slice(1))}
+ window.addEventListener('hashchange',()=>{restore();$('presets').scrollIntoView({block:'center'})});
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{if(a.hash===location.hash){e.preventDefault();restore();$('presets').scrollIntoView({block:'center'})}});
+ restore();
+}
+</script></body></html>
